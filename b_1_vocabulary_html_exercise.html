@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1+ Vocabulary Practice</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1000px;margin:20px auto;padding:10px;line-height:1.6} .task{border:1px solid #ddd;padding:15px;margin:15px 0;border-radius:10px} button{padding:8px 12px;margin-top:10px} select,input{margin:4px;padding:4px} .draggable{display:inline-block;padding:8px;background:#eef;border:1px solid #99c;margin:5px;cursor:move;border-radius:6px} .dropzone{display:block;min-height:32px;padding:8px;border:2px dashed #999;margin:5px;border-radius:6px} @media(max-width:600px){body{font-size:18px}}
+</style>
+</head>
+<body>
+<h1>B1+ Vocabulary Practice</h1>
+<h3 id="score">Score: 0</h3>
+
+<div class="task">
+<h2>1. Definition Matching (6)</h2>
+<p>Click Check after matching mentally:</p>
+<ol>
+<li>traffic jam = many cars unable to move</li>
+<li>a fine = money you pay for breaking a rule</li>
+<li>reschedule = change to another time</li>
+<li>apology = saying sorry</li>
+<li>letters = alphabet symbols</li>
+<li>consciousness = awareness / being awake</li>
+</ol>
+<button onclick="addScore(6)">Check</button>
+</div>
+
+<div class="task">
+<h2>2. Gap-fill (10)</h2>
+<div id="gaps">
+<p>I need to <select data-a="wait for"><option></option><option>wait for</option><option>run out of</option></select> my friend.</p>
+<p>We were <select data-a="stuck"><option></option><option>stuck</option><option>loud</option></select> in traffic.</p>
+<p>There was a huge <select data-a="traffic jam"><option></option><option>traffic jam</option><option>tour</option></select>.</p>
+<p>I got <select data-a="a fine"><option></option><option>a fine</option><option>cookies</option></select> for parking there.</p>
+<p>Please <select data-a="apologize"><option></option><option>apologize</option><option>reschedule</option></select> to her.</p>
+<p>The city tour was <select data-a="impressive"><option></option><option>impressive</option><option>quiet</option></select>.</p>
+<p>We went on <select data-a="a date"><option></option><option>a date</option><option>a fir</option></select>.</p>
+<p>There is <select data-a="a lack of"><option></option><option>a lack of</option><option>favourite</option></select> time.</p>
+<p>We <select data-a="ran out of"><option></option><option>ran out of</option><option>came back to</option></select> milk.</p>
+<p>He regained <select data-a="consciousness"><option></option><option>consciousness</option><option>fault</option></select>.</p>
+</div>
+<button onclick="checkSelects()">Check</button><span id="gapResult"></span>
+</div>
+
+<div class="task">
+<h2>3. Drag and Drop (10)</h2>
+<div id="words">
+<span class="draggable" draggable="true" id="w1">cookies</span><span class="draggable" draggable="true" id="w2">quiet</span><span class="draggable" draggable="true" id="w3">loud</span><span class="draggable" draggable="true" id="w4">favourite</span>
+</div>
+<div class="dropzone" data-answer="cookies">Something sweet you eat</div>
+<div class="dropzone" data-answer="quiet">Opposite of loud</div>
+<div class="dropzone" data-answer="loud">Opposite of quiet</div>
+<div class="dropzone" data-answer="favourite">Most liked</div>
+<div class="dropzone" data-answer="a tour around the city">Visit city sights</div>
+<div class="dropzone" data-answer="fault">Responsibility for a mistake</div>
+<div class="dropzone" data-answer="reschedule">Change the date/time</div>
+<div class="dropzone" data-answer="apology">Saying sorry</div>
+<div class="dropzone" data-answer="letters">ABC symbols</div>
+<div class="dropzone" data-answer="a date">Romantic meeting</div>
+<button onclick="checkDrag()">Check</button><span id="dragResult"></span>
+</div>
+
+<div class="task">
+<h2>4. True or False (6)</h2>
+<p>“Run out of” means to have no more. <select data-t="true"><option></option><option>true</option><option>false</option></select></p>
+<p>“Quiet” means noisy. <select data-t="false"><option></option><option>true</option><option>false</option></select></p>
+<p>“Apology” means saying sorry. <select data-t="true"><option></option><option>true</option><option>false</option></select></p>
+<p>“Traffic jam” is a type of food. <select data-t="false"><option></option><option>true</option><option>false</option></select></p>
+<p>“Reschedule” means change the time. <select data-t="true"><option></option><option>true</option><option>false</option></select></p>
+<p>“Consciousness” means being asleep. <select data-t="false"><option></option><option>true</option><option>false</option></select></p>
+<button onclick="checkTF()">Check</button><span id="tfResult"></span>
+</div>
+
+<div class="task">
+<h2>5. Write the Correct Prepositions (6)</h2>
+<p>wait ___ someone <input data-p="for"></p>
+<p>stuck ___ traffic <input data-p="in"></p>
+<p>run out ___ milk <input data-p="of"></p>
+<p>come back ___ work <input data-p="to"></p>
+<p>___ Saturday <input data-p="on"></p>
+<p>a tour ___ the city <input data-p="around"></p>
+<button onclick="checkPrep()">Check</button><span id="prepResult"></span>
+</div>
+
+<script>
+let score=0; function update(){document.getElementById('score').innerText='Score: '+score;}
+function addScore(n){score+=n;update();}
+function checkSelects(){let s=0;document.querySelectorAll('#gaps select').forEach(x=>{if(x.value===x.dataset.a)s++;}); score+=s; update(); document.getElementById('gapResult').innerText=' '+s+'/10';}
+let dragged=null; document.querySelectorAll('.draggable').forEach(el=>el.addEventListener('dragstart',e=>dragged=e.target)); document.querySelectorAll('.dropzone').forEach(z=>{z.addEventListener('dragover',e=>e.preventDefault()); z.addEventListener('drop',e=>{e.preventDefault(); z.appendChild(dragged);});});
+function checkDrag(){let s=0; document.querySelectorAll('.dropzone').forEach(z=>{if(z.lastChild && z.lastChild.textContent===z.dataset.answer)s++;}); score+=s; update(); document.getElementById('dragResult').innerText=' '+s+'/10';}
+function checkTF(){let s=0; document.querySelectorAll('[data-t]').forEach(x=>{if(x.value===x.dataset.t)s++;}); score+=s; update(); document.getElementById('tfResult').innerText=' '+s+'/6';}
+function checkPrep(){let s=0; document.querySelectorAll('[data-p]').forEach(x=>{if(x.value.trim()===x.dataset.p)s++;}); score+=s; update(); document.getElementById('prepResult').innerText=' '+s+'/6';}
+</script>
+</body>
+</html>
